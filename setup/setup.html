@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>LinkedIn Notes - Setup</title>
+  <link rel="stylesheet" href="setup.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Step 1: Welcome -->
+    <div id="step-welcome" class="step active">
+      <h1>Welcome to LinkedIn Notes</h1>
+      <p>This extension stores your LinkedIn notes in your own free Supabase database.</p>
+      <ul>
+        <li>✓ You own your data completely</li>
+        <li>✓ Works across all your devices automatically</li>
+        <li>✓ Free tier is very generous (500MB database)</li>
+      </ul>
+      <button id="btn-start" class="primary">Get Started</button>
+    </div>
+
+    <!-- Step 2: Create Supabase Project -->
+    <div id="step-supabase" class="step">
+      <h1>Create Your Supabase Project</h1>
+      <ol>
+        <li>Go to <a href="https://supabase.com" target="_blank">supabase.com</a> and sign up (it's free)</li>
+        <li>Click "New Project"</li>
+        <li>Give it a name (e.g., "linkedin-notes")</li>
+        <li>Copy your project details below:</li>
+      </ol>
+
+      <div class="form-group">
+        <label for="supabase-url">Project URL</label>
+        <input type="text" id="supabase-url" placeholder="https://xxxxx.supabase.co">
+        <small>Found in Project Settings → API</small>
+      </div>
+
+      <div class="form-group">
+        <label for="supabase-key">Anon Key</label>
+        <input type="password" id="supabase-key" placeholder="eyJhbGciOiJ...">
+        <small>Found in Project Settings → API → anon/public</small>
+      </div>
+
+      <div id="connection-status" class="status"></div>
+
+      <div class="button-group">
+        <button id="btn-test-connection" class="secondary">Test Connection</button>
+        <button id="btn-next-database" class="primary" disabled>Next</button>
+      </div>
+    </div>
+
+    <!-- Step 3: Database Setup -->
+    <div id="step-database" class="step">
+      <h1>Setup Database Table</h1>
+      <p>Copy this SQL and run it in your Supabase SQL Editor:</p>
+
+      <div class="code-block">
+        <pre id="sql-script">CREATE TABLE linkedin_notes (
+  profile_url TEXT PRIMARY KEY,
+  note_content TEXT,
+  last_modified TIMESTAMP DEFAULT NOW()
+);</pre>
+        <button id="btn-copy-sql" class="copy-btn">Copy</button>
+      </div>
+
+      <ol>
+        <li>Go to your Supabase project</li>
+        <li>Click "SQL Editor" in the left sidebar</li>
+        <li>Click "New Query"</li>
+        <li>Paste the SQL above</li>
+        <li>Click "Run"</li>
+      </ol>
+
+      <div id="database-status" class="status"></div>
+
+      <div class="button-group">
+        <button id="btn-back-supabase" class="secondary">Back</button>
+        <button id="btn-verify-database" class="secondary">Verify Setup</button>
+        <button id="btn-finish" class="primary">Finish Setup</button>
+      </div>
+    </div>
+
+    <!-- Step 4: Complete -->
+    <div id="step-complete" class="step">
+      <h1>🎉 Setup Complete!</h1>
+      <p>Your LinkedIn Notes extension is ready to use.</p>
+      <ul>
+        <li>Navigate to any LinkedIn profile</li>
+        <li>Click the extension icon</li>
+        <li>Start taking notes!</li>
+      </ul>
+      <button id="btn-close" class="primary">Close</button>
+    </div>
+  </div>
+
+  <script type="module" src="setup.js"></script>
+</body>
+</html>
