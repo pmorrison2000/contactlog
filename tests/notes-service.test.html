@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Notes Service Tests</title>
+  <style>
+    .pass { color: green; }
+    .fail { color: red; }
+    .info { color: blue; }
+  </style>
+</head>
+<body>
+  <h1>Notes Service Tests</h1>
+  <p class="info">Note: These tests verify the interface, not actual Supabase calls</p>
+  <div id="results"></div>
+
+  <script type="module">
+    import { SupabaseNotesService } from '../services/notes-service.js';
+
+    const tests = [
+      {
+        name: 'Service initializes with config',
+        fn: () => {
+          const service = new SupabaseNotesService({
+            url: 'https://test.supabase.co',
+            key: 'test-key'
+          });
+          return service !== null;
+        },
+        expected: true
+      },
+      {
+        name: 'Service has saveNote method',
+        fn: () => {
+          const service = new SupabaseNotesService({
+            url: 'https://test.supabase.co',
+            key: 'test-key'
+          });
+          return typeof service.saveNote === 'function';
+        },
+        expected: true
+      },
+      {
+        name: 'Service has loadNote method',
+        fn: () => {
+          const service = new SupabaseNotesService({
+            url: 'https://test.supabase.co',
+            key: 'test-key'
+          });
+          return typeof service.loadNote === 'function';
+        },
+        expected: true
+      },
+      {
+        name: 'Service has searchNotes method',
+        fn: () => {
+          const service = new SupabaseNotesService({
+            url: 'https://test.supabase.co',
+            key: 'test-key'
+          });
+          return typeof service.searchNotes === 'function';
+        },
+        expected: true
+      }
+    ];
+
+    const results = document.getElementById('results');
+    let passed = 0;
+    let failed = 0;
+
+    tests.forEach(test => {
+      try {
+        const result = test.fn();
+        const success = result === test.expected;
+
+        if (success) passed++;
+        else failed++;
+
+        const div = document.createElement('div');
+        div.className = success ? 'pass' : 'fail';
+        div.textContent = `${success ? '✓' : '✗'} ${test.name}`;
+        results.appendChild(div);
+      } catch (e) {
+        failed++;
+        const div = document.createElement('div');
+        div.className = 'fail';
+        div.textContent = `✗ ${test.name}: ${e.message}`;
+        results.appendChild(div);
+      }
+    });
+
+    const summary = document.createElement('h2');
+    summary.textContent = `Results: ${passed} passed, ${failed} failed`;
+    summary.className = failed === 0 ? 'pass' : 'fail';
+    results.insertBefore(summary, results.firstChild);
+  </script>
+</body>
+</html>
