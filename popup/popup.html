@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>LinkedIn Notes</title>
+  <link rel="stylesheet" href="popup.css">
+  <link href="../node_modules/quill/dist/quill.snow.css" rel="stylesheet">
+</head>
+<body>
+  <!-- Not configured state -->
+  <div id="not-configured" class="hidden">
+    <div class="empty-state">
+      <h2>Setup Required</h2>
+      <p>Please configure your Supabase connection first.</p>
+      <button id="btn-open-setup" class="primary">Open Setup</button>
+    </div>
+  </div>
+
+  <!-- Not on LinkedIn profile -->
+  <div id="not-profile" class="hidden">
+    <div class="empty-state">
+      <h2>Not on LinkedIn Profile</h2>
+      <p>Navigate to a LinkedIn profile page to take notes.</p>
+    </div>
+  </div>
+
+  <!-- Main interface -->
+  <div id="main-interface" class="hidden">
+    <!-- Tabs -->
+    <div class="tabs">
+      <button id="tab-current" class="tab active">Current Profile</button>
+      <button id="tab-search" class="tab">Search Notes</button>
+    </div>
+
+    <!-- Current Profile Tab -->
+    <div id="panel-current" class="panel active">
+      <div class="profile-header">
+        <div id="profile-name" class="profile-name">Loading...</div>
+        <div id="sync-status" class="sync-status">
+          <span class="status-indicator"></span>
+          <span class="status-text">Synced</span>
+        </div>
+      </div>
+
+      <div id="error-banner" class="error-banner hidden">
+        <span class="error-message"></span>
+      </div>
+
+      <div id="editor-container"></div>
+    </div>
+
+    <!-- Search Tab -->
+    <div id="panel-search" class="panel">
+      <div class="search-box">
+        <input type="text" id="search-input" placeholder="Search your notes...">
+      </div>
+
+      <div id="search-results" class="search-results">
+        <div class="empty-state">
+          <p>Enter a search term to find notes</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../node_modules/quill/dist/quill.js"></script>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
