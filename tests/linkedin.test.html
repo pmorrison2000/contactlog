@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkedIn Utility Tests</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        .test {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+        .pass {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        .fail {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        .summary {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e7f3ff;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>LinkedIn Utility Tests</h1>
+    <div id="results"></div>
+    <div id="summary" class="summary"></div>
+
+    <script type="module">
+        import { extractProfileId, isLinkedInProfile } from '../utils/linkedin.js';
+
+        const results = [];
+
+        function test(name, fn) {
+            try {
+                fn();
+                results.push({ name, passed: true });
+                document.getElementById('results').innerHTML +=
+                    `<div class="test pass">✓ ${name}</div>`;
+            } catch (error) {
+                results.push({ name, passed: false, error: error.message });
+                document.getElementById('results').innerHTML +=
+                    `<div class="test fail">✗ ${name}<br><small>${error.message}</small></div>`;
+            }
+        }
+
+        function assertEqual(actual, expected, message) {
+            if (actual !== expected) {
+                throw new Error(`${message || 'Assertion failed'}: expected ${expected}, got ${actual}`);
+            }
+        }
+
+        // Test extractProfileId
+        test('extractProfileId: extracts ID from standard profile URL', () => {
+            const url = 'https://www.linkedin.com/in/johndoe/';
+            assertEqual(extractProfileId(url), 'johndoe', 'Should extract profile ID');
+        });
+
+        test('extractProfileId: extracts ID from URL without trailing slash', () => {
+            const url = 'https://www.linkedin.com/in/johndoe';
+            assertEqual(extractProfileId(url), 'johndoe', 'Should extract profile ID');
+        });
+
+        test('extractProfileId: extracts ID with query parameters', () => {
+            const url = 'https://www.linkedin.com/in/johndoe?trk=profile';
+            assertEqual(extractProfileId(url), 'johndoe', 'Should extract profile ID ignoring query params');
+        });
+
+        test('extractProfileId: returns null for non-profile URL', () => {
+            const url = 'https://www.linkedin.com/feed/';
+            assertEqual(extractProfileId(url), null, 'Should return null for non-profile URL');
+        });
+
+        // Test isLinkedInProfile
+        test('isLinkedInProfile: returns true for valid profile URL', () => {
+            const url = 'https://www.linkedin.com/in/johndoe/';
+            assertEqual(isLinkedInProfile(url), true, 'Should return true for profile URL');
+        });
+
+        test('isLinkedInProfile: returns false for non-profile URL', () => {
+            const url = 'https://www.linkedin.com/feed/';
+            assertEqual(isLinkedInProfile(url), false, 'Should return false for non-profile URL');
+        });
+
+        test('isLinkedInProfile: returns false for non-LinkedIn URL', () => {
+            const url = 'https://www.example.com/';
+            assertEqual(isLinkedInProfile(url), false, 'Should return false for non-LinkedIn URL');
+        });
+
+        // Display summary
+        const passed = results.filter(r => r.passed).length;
+        const total = results.length;
+        document.getElementById('summary').innerHTML =
+            `<strong>Results:</strong> ${passed}/${total} tests passed`;
+    </script>
+</body>
+</html>
