@@ -229,5 +229,120 @@ btnOpenSetup.addEventListener('click', () => {
 tabCurrent.addEventListener('click', () => switchTab('current'));
 tabSearch.addEventListener('click', () => switchTab('search'));
 
+// Search functionality
+let searchTimeout = null;
+
+async function performSearch(query) {
+  if (!query.trim()) {
+    searchResults.innerHTML = '<div class="empty-state"><p>Enter a search term to find notes</p></div>';
+    return;
+  }
+
+  searchResults.innerHTML = '<div class="empty-state"><p>Searching...</p></div>';
+
+  const result = await notesService.searchNotes(query);
+
+  if (result.error) {
+    searchResults.innerHTML = `<div class="no-results">Search failed: ${result.error}</div>`;
+    console.error('Search error:', result.error);
+    return;
+  }
+
+  if (result.results.length === 0) {
+    searchResults.innerHTML = '<div class="no-results">No notes found</div>';
+    return;
+  }
+
+  renderSearchResults(result.results, query);
+}
+
+function renderSearchResults(results, query) {
+  searchResults.innerHTML = '';
+
+  results.forEach(note => {
+    const div = document.createElement('div');
+    div.className = 'search-result';
+
+    // Extract profile name from URL (could enhance later)
+    const profileId = note.profile_url;
+
+    // Create snippet with highlighted search term
+    const tempDiv = document.createElement('div');
+    tempDiv.innerHTML = note.note_content;
+    const textContent = tempDiv.textContent || tempDiv.innerText;
+    const snippet = createSnippet(textContent, query);
+
+    // Format date
+    const date = new Date(note.last_modified);
+    const dateStr = date.toLocaleDateString(undefined, {
+      month: 'short',
+      day: 'numeric',
+      year: date.getFullYear() !== new Date().getFullYear() ? 'numeric' : undefined
+    });
+
+    div.innerHTML = `
+      <div class="result-name">${profileId}</div>
+      <div class="result-snippet">${snippet}</div>
+      <div class="result-date">${dateStr}</div>
+    `;
+
+    div.addEventListener('click', () => {
+      openLinkedInProfile(profileId);
+    });
+
+    searchResults.appendChild(div);
+  });
+}
+
+function createSnippet(text, query) {
+  const maxLength = 120;
+  const queryLower = query.toLowerCase();
+  const textLower = text.toLowerCase();
+
+  const index = textLower.indexOf(queryLower);
+
+  if (index === -1) {
+    // Query not found in plain text (might be in HTML), just show start
+    return text.substring(0, maxLength) + (text.length > maxLength ? '...' : '');
+  }
+
+  // Show context around the match
+  const start = Math.max(0, index - 40);
+  const end = Math.min(text.length, index + query.length + 60);
+
+  let snippet = text.substring(start, end);
+
+  if (start > 0) snippet = '...' + snippet;
+  if (end < text.length) snippet = snippet + '...';
+
+  // Highlight the query term
+  const regex = new RegExp(`(${escapeRegex(query)})`, 'gi');
+  snippet = snippet.replace(regex, '<mark>$1</mark>');
+
+  return snippet;
+}
+
+function escapeRegex(str) {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function openLinkedInProfile(profileId) {
+  const url = `https://www.linkedin.com/in/${profileId}`;
+  browser.tabs.create({ url });
+}
+
+// Search input handler
+searchInput.addEventListener('input', (e) => {
+  const query = e.target.value;
+
+  if (searchTimeout) {
+    clearTimeout(searchTimeout);
+  }
+
+  searchTimeout = setTimeout(() => {
+    performSearch(query);
+  }, 500);
+});
+
 // Initialize on load
 init();
