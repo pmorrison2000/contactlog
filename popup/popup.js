@@ -127,18 +127,15 @@ function initEditor() {
   });
 }
 
-// Extract profile name from page
+// Extract profile name from page using content script
 async function extractProfileName(tab) {
   try {
-    const results = await browser.tabs.executeScript(tab.id, {
-      code: `
-        const h1 = document.querySelector('h1');
-        h1 ? h1.textContent.trim() : null;
-      `
+    const response = await browser.tabs.sendMessage(tab.id, {
+      action: 'getProfileName'
     });
 
-    if (results && results[0]) {
-      profileName.textContent = results[0];
+    if (response && response.name) {
+      profileName.textContent = response.name;
     } else {
       profileName.textContent = currentProfileId;
     }
