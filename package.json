@@ -8,7 +8,7 @@
   },
   "scripts": {
     "start": "web-ext run --source-dir=.",
-    "build": "web-ext build --source-dir=. --artifacts-dir=web-ext-artifacts",
+    "build": "web-ext build --source-dir=. --artifacts-dir=web-ext-artifacts --config=web-ext-config.cjs",
     "dev": "web-ext run --source-dir=. --start-url about:debugging#/runtime/this-firefox"
   },
   "keywords": [],
