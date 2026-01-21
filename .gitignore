@@ -20,3 +20,8 @@ Thumbs.db
 # Environment variables
 .env
 .env.local
+
+# Extension build artifacts
+web-ext-artifacts/
+*.xpi
+*.zip
