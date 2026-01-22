@@ -26,19 +26,20 @@
         <li>Go to <a href="https://supabase.com" target="_blank">supabase.com</a> and sign up (it's free)</li>
         <li>Click "New Project"</li>
         <li>Give it a name (e.g., "linkedin-notes")</li>
-        <li>Copy your project details below:</li>
+        <li>Go to the Project Overview page and scroll down to find the Project URL, copy and paste it below</li>
+        <li>Go to the Project Settings page from the left bar, find the API Keys item, switch to the 'Legacy Anon' tab, and copy the Anon Public key below. <strong>Note: This is not the same key as the Publishable API Key you saw on the project overview window, do not be fooled!</strong></li>
       </ol>
 
       <div class="form-group">
         <label for="supabase-url">Project URL</label>
         <input type="text" id="supabase-url" placeholder="https://xxxxx.supabase.co">
-        <small>Found in Project Settings → API</small>
+        <small>From Project Overview → scroll down to find Project URL</small>
       </div>
 
       <div class="form-group">
-        <label for="supabase-key">Anon Key</label>
+        <label for="supabase-key">Anon Key (Legacy)</label>
         <input type="password" id="supabase-key" placeholder="eyJhbGciOiJ...">
-        <small>Found in Project Settings → API → anon/public</small>
+        <small>From Project Settings → API Keys → Legacy Anon tab → Anon Public</small>
       </div>
 
       <div id="connection-status" class="status"></div>
