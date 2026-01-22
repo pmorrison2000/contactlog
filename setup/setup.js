@@ -66,32 +66,27 @@ async function testConnection() {
 
     supabaseClient = window.supabase.createClient(url, key);
 
-    // Test by querying (will fail if table doesn't exist yet, that's ok)
-    const { error } = await supabaseClient
-      .from('linkedin_notes')
-      .select('profile_url')
-      .limit(1);
+    // Test connection by making a simple request to the REST API
+    // We just need to verify credentials work, don't care about table existence yet
+    const response = await fetch(`${url}/rest/v1/`, {
+      headers: {
+        'apikey': key,
+        'Authorization': `Bearer ${key}`
+      }
+    });
 
-    // If error is "relation does not exist", connection is good but table not created
-    if (error && error.code === '42P01') {
-      showStatus(connectionStatus, 'success', '✓ Connection successful! Ready to create table.');
-      btnNextDatabase.disabled = false;
-      await saveCredentials(url, key);
-      return true;
+    // Any response (even 404) means the connection works
+    // Only network errors or auth errors would fail here
+    if (response.status === 401 || response.status === 403) {
+      showStatus(connectionStatus, 'error', 'Invalid credentials - please check your URL and key');
+      return false;
     }
 
-    // If no error, table already exists
-    if (!error) {
-      showStatus(connectionStatus, 'success', '✓ Connection successful! Table already exists.');
-      btnNextDatabase.disabled = false;
-      await saveCredentials(url, key);
-      return true;
-    }
-
-    // Other errors indicate connection issues
-    console.error('Supabase connection error:', error);
-    showStatus(connectionStatus, 'error', `Connection failed: ${error.message}`);
-    return false;
+    // Connection successful!
+    showStatus(connectionStatus, 'success', '✓ Connection successful! Credentials verified.');
+    btnNextDatabase.disabled = false;
+    await saveCredentials(url, key);
+    return true;
 
   } catch (e) {
     console.error('Connection test exception:', e);
