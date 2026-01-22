@@ -1,5 +1,4 @@
-import { createClient } from '../node_modules/@supabase/supabase-js/dist/module/index.js';
-
+// Supabase loaded from UMD build in setup.html
 // Step navigation
 const steps = ['welcome', 'supabase', 'database', 'complete'];
 let currentStep = 0;
@@ -65,7 +64,7 @@ async function testConnection() {
     btnTestConnection.disabled = true;
     showStatus(connectionStatus, 'info', 'Testing connection...');
 
-    supabaseClient = createClient(url, key);
+    supabaseClient = window.supabase.createClient(url, key);
 
     // Test by querying (will fail if table doesn't exist yet, that's ok)
     const { error } = await supabaseClient
@@ -116,7 +115,7 @@ async function verifyDatabase() {
   if (!supabaseClient) {
     const result = await browser.storage.local.get(['supabaseUrl', 'supabaseKey']);
     if (result.supabaseUrl && result.supabaseKey) {
-      supabaseClient = createClient(result.supabaseUrl, result.supabaseKey);
+      supabaseClient = window.supabase.createClient(result.supabaseUrl, result.supabaseKey);
     }
   }
 

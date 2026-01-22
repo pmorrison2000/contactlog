@@ -1,5 +1,3 @@
-import { createClient } from '../node_modules/@supabase/supabase-js/dist/index.mjs';
-
 /**
  * Service for managing LinkedIn notes via Supabase
  */
@@ -7,6 +5,11 @@ export class SupabaseNotesService {
   constructor(config) {
     if (!config.url || !config.key) {
       throw new Error('Supabase URL and key are required');
+    }
+    // Use global supabase from UMD build loaded in popup.html
+    const createClient = window.supabase?.createClient;
+    if (!createClient) {
+      throw new Error('Supabase library not loaded');
     }
     this.client = createClient(config.url, config.key);
   }

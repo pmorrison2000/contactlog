@@ -35,7 +35,16 @@ let saveTimeout = null;
 
 // Initialize
 async function init() {
-  // Load configuration
+  // Get current tab FIRST to check if we're on LinkedIn
+  const tabs = await browser.tabs.query({ active: true, currentWindow: true });
+  const currentUrl = tabs[0]?.url;
+
+  if (!currentUrl || !isLinkedInProfile(currentUrl)) {
+    showState(State.NOT_PROFILE);
+    return;
+  }
+
+  // Only check config if we're on a LinkedIn profile
   const config = await browser.storage.local.get(['supabaseUrl', 'supabaseKey']);
 
   if (!config.supabaseUrl || !config.supabaseKey) {
@@ -52,15 +61,6 @@ async function init() {
   } catch (e) {
     console.error('Failed to initialize notes service:', e);
     showState(State.NOT_CONFIGURED);
-    return;
-  }
-
-  // Get current tab
-  const tabs = await browser.tabs.query({ active: true, currentWindow: true });
-  const currentUrl = tabs[0]?.url;
-
-  if (!currentUrl || !isLinkedInProfile(currentUrl)) {
-    showState(State.NOT_PROFILE);
     return;
   }
 
