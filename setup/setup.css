@@ -193,6 +193,63 @@ button.secondary:hover {
   border-left: 4px solid #3182ce;
 }
 
+/* Table detection and action UI */
+#table-status-message {
+  padding: 15px;
+  margin: 15px 0;
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+#table-status-message.exists {
+  background: #c6f6d5;
+  color: #22543d;
+  border-left: 4px solid #38a169;
+}
+
+#table-status-message.not-exists {
+  background: #bee3f8;
+  color: #2c5282;
+  border-left: 4px solid #3182ce;
+}
+
+#table-action-buttons {
+  margin: 20px 0;
+  gap: 10px;
+}
+
+#table-action-buttons button {
+  flex: 1;
+}
+
+#table-action-buttons button.warning {
+  background: #fc8181;
+  color: white;
+}
+
+#table-action-buttons button.warning:hover {
+  background: #f56565;
+}
+
+#manual-instructions {
+  margin-top: 20px;
+  padding: 15px;
+  background: #f7fafc;
+  border-radius: 6px;
+  border-left: 4px solid #4299e1;
+}
+
+#manual-instructions h3 {
+  color: #2d3748;
+  margin-bottom: 10px;
+  font-size: 16px;
+}
+
+#manual-instructions ol {
+  margin-left: 20px;
+  color: #4a5568;
+}
+
 .hidden {
-  display: none;
+  display: none !important;
 }
