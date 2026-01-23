@@ -136,6 +136,59 @@ CREATE TABLE linkedin_notes (
   }
 }
 
+// Show appropriate UI based on table detection
+function showTableOptions(tableExists) {
+  const messageDiv = document.getElementById('table-status-message');
+  const buttonsDiv = document.getElementById('table-action-buttons');
+  const loadingDiv = document.getElementById('table-detection-loading');
+  const sqlScript = document.getElementById('sql-script');
+
+  // Hide loading
+  loadingDiv.classList.remove('show');
+
+  if (tableExists) {
+    // Table exists
+    messageDiv.textContent = "✓ Table 'linkedin_notes' found with required structure";
+    messageDiv.className = 'exists';
+
+    // Show current CREATE TABLE SQL
+    sqlScript.textContent = `CREATE TABLE linkedin_notes (
+  profile_url TEXT PRIMARY KEY,
+  note_content TEXT,
+  last_modified TIMESTAMP DEFAULT NOW()
+);`;
+
+    // Two buttons: Use Existing | Drop & Recreate
+    buttonsDiv.innerHTML = `
+      <button id="btn-use-existing" class="primary">Use Existing Table</button>
+      <button id="btn-drop-recreate" class="secondary warning">Drop & Recreate Table (will delete data)</button>
+    `;
+
+    // Event listeners
+    document.getElementById('btn-use-existing').addEventListener('click', handleUseExisting);
+    document.getElementById('btn-drop-recreate').addEventListener('click', handleDropRecreate);
+  } else {
+    // Table doesn't exist
+    messageDiv.textContent = "I need to create the table 'linkedin_notes'";
+    messageDiv.className = 'not-exists';
+
+    // Show CREATE TABLE SQL
+    sqlScript.textContent = `CREATE TABLE linkedin_notes (
+  profile_url TEXT PRIMARY KEY,
+  note_content TEXT,
+  last_modified TIMESTAMP DEFAULT NOW()
+);`;
+
+    // One button: Create Table
+    buttonsDiv.innerHTML = `
+      <button id="btn-create-table" class="primary">Create Table</button>
+    `;
+
+    // Event listener
+    document.getElementById('btn-create-table').addEventListener('click', handleCreateTable);
+  }
+}
+
 // Load existing config
 async function loadExistingConfig() {
   const result = await browser.storage.local.get(['supabaseUrl', 'supabaseKey']);
