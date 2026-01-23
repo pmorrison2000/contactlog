@@ -189,6 +189,107 @@ function showTableOptions(tableExists) {
   }
 }
 
+// Handler: Use existing table
+async function handleUseExisting() {
+  // Just enable finish button
+  const btnFinish = document.getElementById('btn-finish');
+  btnFinish.disabled = false;
+
+  const messageDiv = document.getElementById('table-status-message');
+  messageDiv.textContent = "✓ Using existing table 'linkedin_notes'";
+  messageDiv.className = 'exists';
+}
+
+// Handler: Drop and recreate table
+async function handleDropRecreate() {
+  const sqlScript = document.getElementById('sql-script');
+  const errorDiv = document.getElementById('table-error');
+  const manualDiv = document.getElementById('manual-instructions');
+  const buttonsDiv = document.getElementById('table-action-buttons');
+
+  // Update SQL display to show DROP + CREATE
+  const dropCreateSql = `DROP TABLE IF EXISTS linkedin_notes;
+CREATE TABLE linkedin_notes (
+  profile_url TEXT PRIMARY KEY,
+  note_content TEXT,
+  last_modified TIMESTAMP DEFAULT NOW()
+);`;
+
+  sqlScript.textContent = dropCreateSql;
+
+  // Show confirmation
+  if (!confirm('⚠️ This will DELETE all existing notes. Are you sure?')) {
+    return;
+  }
+
+  // Disable button during execution
+  const btnDropRecreate = document.getElementById('btn-drop-recreate');
+  btnDropRecreate.disabled = true;
+  btnDropRecreate.textContent = 'Creating...';
+
+  // Execute drop and recreate
+  const result = await createTable(true);
+
+  if (result.success) {
+    // Success
+    const messageDiv = document.getElementById('table-status-message');
+    messageDiv.textContent = "✓ Table recreated successfully";
+    messageDiv.className = 'exists';
+
+    const btnFinish = document.getElementById('btn-finish');
+    btnFinish.disabled = false;
+
+    // Hide action buttons
+    buttonsDiv.style.display = 'none';
+  } else {
+    // Error - show all recovery options
+    errorDiv.querySelector('.error-message').textContent = `Error: ${result.error}`;
+    errorDiv.classList.add('show');
+    manualDiv.classList.remove('hidden');
+
+    // Re-enable button for retry
+    btnDropRecreate.disabled = false;
+    btnDropRecreate.textContent = 'Retry Drop & Recreate';
+  }
+}
+
+// Handler: Create table
+async function handleCreateTable() {
+  const errorDiv = document.getElementById('table-error');
+  const manualDiv = document.getElementById('manual-instructions');
+  const buttonsDiv = document.getElementById('table-action-buttons');
+
+  // Disable button during execution
+  const btnCreate = document.getElementById('btn-create-table');
+  btnCreate.disabled = true;
+  btnCreate.textContent = 'Creating...';
+
+  // Execute create
+  const result = await createTable(false);
+
+  if (result.success) {
+    // Success
+    const messageDiv = document.getElementById('table-status-message');
+    messageDiv.textContent = "✓ Table created successfully";
+    messageDiv.className = 'exists';
+
+    const btnFinish = document.getElementById('btn-finish');
+    btnFinish.disabled = false;
+
+    // Hide action buttons
+    buttonsDiv.style.display = 'none';
+  } else {
+    // Error - show all recovery options
+    errorDiv.querySelector('.error-message').textContent = `Error: ${result.error}`;
+    errorDiv.classList.add('show');
+    manualDiv.classList.remove('hidden');
+
+    // Re-enable button for retry
+    btnCreate.disabled = false;
+    btnCreate.textContent = 'Retry Create Table';
+  }
+}
+
 // Load existing config
 async function loadExistingConfig() {
   const result = await browser.storage.local.get(['supabaseUrl', 'supabaseKey']);
