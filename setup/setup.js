@@ -81,6 +81,61 @@ async function detectTable() {
   }
 }
 
+// Create or recreate the linkedin_notes table
+async function createTable(dropFirst = false) {
+  if (!supabaseClient) {
+    return { success: false, error: 'Supabase client not initialized' };
+  }
+
+  try {
+    let sql = '';
+
+    if (dropFirst) {
+      sql = `DROP TABLE IF EXISTS linkedin_notes;
+CREATE TABLE linkedin_notes (
+  profile_url TEXT PRIMARY KEY,
+  note_content TEXT,
+  last_modified TIMESTAMP DEFAULT NOW()
+);`;
+    } else {
+      sql = `CREATE TABLE linkedin_notes (
+  profile_url TEXT PRIMARY KEY,
+  note_content TEXT,
+  last_modified TIMESTAMP DEFAULT NOW()
+);`;
+    }
+
+    // Execute SQL using Supabase REST API
+    const response = await fetch(`${supabaseClient.supabaseUrl}/rest/v1/rpc/exec`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'apikey': supabaseClient.supabaseKey,
+        'Authorization': `Bearer ${supabaseClient.supabaseKey}`
+      },
+      body: JSON.stringify({ query: sql })
+    });
+
+    // Try alternative approach if rpc/exec doesn't work
+    // Use direct SQL execution via postgrest
+    if (!response.ok) {
+      // Fallback: use supabase client's .rpc() if available
+      // For now, return the SQL for manual execution
+      console.error('Direct SQL execution not available:', await response.text());
+      return {
+        success: false,
+        error: 'Automatic table creation requires database permissions. Please run the SQL manually.',
+        sql: sql
+      };
+    }
+
+    return { success: true, error: null };
+  } catch (e) {
+    console.error('Create table exception:', e);
+    return { success: false, error: e.message };
+  }
+}
+
 // Load existing config
 async function loadExistingConfig() {
   const result = await browser.storage.local.get(['supabaseUrl', 'supabaseKey']);
