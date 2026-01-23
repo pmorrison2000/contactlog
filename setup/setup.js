@@ -72,7 +72,7 @@ async function detectTable() {
       .every(col => foundColumns.includes(col));
 
     return {
-      exists: hasAllColumns && foundColumns.length >= 3,
+      exists: hasAllColumns,
       error: null
     };
   } catch (e) {
