@@ -39,6 +39,48 @@ function hideStatus(element) {
   element.className = 'status';
 }
 
+// Detect if linkedin_notes table exists with required columns
+async function detectTable() {
+  if (!supabaseClient) {
+    const result = await browser.storage.local.get(['supabaseUrl', 'supabaseKey']);
+    if (result.supabaseUrl && result.supabaseKey) {
+      supabaseClient = window.supabase.createClient(result.supabaseUrl, result.supabaseKey);
+    }
+  }
+
+  if (!supabaseClient) {
+    return { exists: false, error: 'Supabase client not initialized' };
+  }
+
+  try {
+    // Query information_schema to check for required columns
+    const { data, error } = await supabaseClient
+      .from('information_schema.columns')
+      .select('column_name')
+      .eq('table_schema', 'public')
+      .eq('table_name', 'linkedin_notes')
+      .in('column_name', ['profile_url', 'note_content', 'last_modified']);
+
+    if (error) {
+      console.error('Table detection error:', error);
+      return { exists: false, error: error.message };
+    }
+
+    // Check if all 3 required columns exist
+    const foundColumns = data.map(row => row.column_name);
+    const hasAllColumns = ['profile_url', 'note_content', 'last_modified']
+      .every(col => foundColumns.includes(col));
+
+    return {
+      exists: hasAllColumns && foundColumns.length >= 3,
+      error: null
+    };
+  } catch (e) {
+    console.error('Table detection exception:', e);
+    return { exists: false, error: e.message };
+  }
+}
+
 // Load existing config
 async function loadExistingConfig() {
   const result = await browser.storage.local.get(['supabaseUrl', 'supabaseKey']);
