@@ -238,7 +238,12 @@ CREATE TABLE linkedin_notes (
     const messageDiv = document.getElementById('table-status-message');
     messageDiv.textContent = "Please run the SQL manually in Supabase";
     messageDiv.className = 'not-exists';
-    btnDropRecreate.style.display = 'none';
+
+    // Replace create button with verify button
+    buttonsDiv.innerHTML = `
+      <button id="btn-verify-table" class="secondary">I've run the SQL - Verify Table</button>
+    `;
+    document.getElementById('btn-verify-table').addEventListener('click', runTableDetection);
   } else {
     // Error - show all recovery options
     errorDiv.querySelector('.error-message').textContent = `Error: ${result.error}`;
@@ -282,7 +287,12 @@ async function handleCreateTable() {
     const messageDiv = document.getElementById('table-status-message');
     messageDiv.textContent = "Please run the SQL manually in Supabase";
     messageDiv.className = 'not-exists';
-    btnCreate.style.display = 'none';
+
+    // Replace create button with verify button
+    buttonsDiv.innerHTML = `
+      <button id="btn-verify-table" class="secondary">I've run the SQL - Verify Table</button>
+    `;
+    document.getElementById('btn-verify-table').addEventListener('click', runTableDetection);
   } else {
     // Error - show all recovery options
     errorDiv.querySelector('.error-message').textContent = `Error: ${result.error}`;
