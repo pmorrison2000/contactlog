@@ -93,8 +93,8 @@ async function createTable(dropFirst = false) {
   }
 
   try {
+    // Build SQL
     let sql = '';
-
     if (dropFirst) {
       sql = `DROP TABLE IF EXISTS linkedin_notes;
 CREATE TABLE linkedin_notes (
@@ -110,31 +110,17 @@ CREATE TABLE linkedin_notes (
 );`;
     }
 
-    // Execute SQL using Supabase REST API
-    const response = await fetch(`${supabaseClient.supabaseUrl}/rest/v1/rpc/exec`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'apikey': supabaseClient.supabaseKey,
-        'Authorization': `Bearer ${supabaseClient.supabaseKey}`
-      },
-      body: JSON.stringify({ query: sql })
-    });
+    // Get Supabase credentials from client
+    const config = await browser.storage.local.get(['supabaseUrl', 'supabaseKey']);
 
-    // Try alternative approach if rpc/exec doesn't work
-    // Use direct SQL execution via postgrest
-    if (!response.ok) {
-      // Fallback: use supabase client's .rpc() if available
-      // For now, return the SQL for manual execution
-      console.error('Direct SQL execution not available:', await response.text());
-      return {
-        success: false,
-        error: 'Automatic table creation requires database permissions. Please run the SQL manually.',
-        sql: sql
-      };
-    }
-
-    return { success: true, error: null };
+    // Execute SQL via Supabase SQL endpoint (requires service_role key)
+    // Since we only have anon key, we cannot execute DDL statements directly
+    // Return error with SQL for manual execution
+    return {
+      success: false,
+      error: 'Automatic table creation requires elevated permissions. The anon key cannot create tables. Please run the SQL manually in Supabase SQL Editor.',
+      requiresManual: true
+    };
   } catch (e) {
     console.error('Create table exception:', e);
     return { success: false, error: e.message };
@@ -246,6 +232,13 @@ CREATE TABLE linkedin_notes (
 
     // Hide action buttons
     buttonsDiv.style.display = 'none';
+  } else if (result.requiresManual) {
+    // Show manual instructions - this is expected with anon key
+    manualDiv.classList.remove('hidden');
+    const messageDiv = document.getElementById('table-status-message');
+    messageDiv.textContent = "Please run the SQL manually in Supabase";
+    messageDiv.className = 'not-exists';
+    btnDropRecreate.style.display = 'none';
   } else {
     // Error - show all recovery options
     errorDiv.querySelector('.error-message').textContent = `Error: ${result.error}`;
@@ -283,6 +276,13 @@ async function handleCreateTable() {
 
     // Hide action buttons
     buttonsDiv.style.display = 'none';
+  } else if (result.requiresManual) {
+    // Show manual instructions - this is expected with anon key
+    manualDiv.classList.remove('hidden');
+    const messageDiv = document.getElementById('table-status-message');
+    messageDiv.textContent = "Please run the SQL manually in Supabase";
+    messageDiv.className = 'not-exists';
+    btnCreate.style.display = 'none';
   } else {
     // Error - show all recovery options
     errorDiv.querySelector('.error-message').textContent = `Error: ${result.error}`;
