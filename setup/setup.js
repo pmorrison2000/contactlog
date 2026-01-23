@@ -28,6 +28,11 @@ function showStep(stepIndex) {
     element.classList.toggle('active', index === stepIndex);
   });
   currentStep = stepIndex;
+
+  // Trigger table detection when entering database step
+  if (stepIndex === 2) { // Step 3 (database) is index 2
+    runTableDetection();
+  }
 }
 
 function showStatus(element, type, message) {
@@ -287,6 +292,32 @@ async function handleCreateTable() {
     // Re-enable button for retry
     btnCreate.disabled = false;
     btnCreate.textContent = 'Retry Create Table';
+  }
+}
+
+// Run table detection and update UI
+async function runTableDetection() {
+  const loadingDiv = document.getElementById('table-detection-loading');
+  const errorDiv = document.getElementById('table-error');
+
+  // Show loading
+  loadingDiv.classList.add('show');
+  errorDiv.classList.remove('show');
+
+  // Detect table
+  const result = await detectTable();
+
+  if (result.error) {
+    // Detection failed
+    loadingDiv.classList.remove('show');
+    errorDiv.querySelector('.error-message').textContent = `Detection failed: ${result.error}. Please verify manually.`;
+    errorDiv.classList.add('show');
+
+    // Show default "create table" UI
+    showTableOptions(false);
+  } else {
+    // Detection succeeded
+    showTableOptions(result.exists);
   }
 }
 
