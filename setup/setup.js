@@ -133,9 +133,13 @@ function showTableOptions(tableExists) {
   const buttonsDiv = document.getElementById('table-action-buttons');
   const loadingDiv = document.getElementById('table-detection-loading');
   const sqlScript = document.getElementById('sql-script');
+  const errorDiv = document.getElementById('table-error');
+  const manualDiv = document.getElementById('manual-instructions');
 
-  // Hide loading
+  // Hide loading and error states
   loadingDiv.classList.remove('show');
+  errorDiv.classList.remove('show');
+  manualDiv.classList.add('hidden');
 
   if (tableExists) {
     // Table exists
