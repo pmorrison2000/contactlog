@@ -129,6 +129,8 @@ function showTableOptions(tableExists) {
   const sqlScript = document.getElementById('sql-script');
   const errorDiv = document.getElementById('table-error');
   const manualDiv = document.getElementById('manual-instructions');
+  const codeBlock = sqlScript.parentElement; // The div.code-block container
+  const btnFinish = document.getElementById('btn-finish');
 
   // Hide loading and error states
   loadingDiv.classList.remove('show');
@@ -136,32 +138,25 @@ function showTableOptions(tableExists) {
   manualDiv.classList.add('hidden');
 
   if (tableExists) {
-    // Table exists
+    // Table exists - no further action needed
     messageDiv.textContent = "✓ Table 'linkedin_notes' found with required structure";
     messageDiv.className = 'exists';
 
-    // Show current CREATE TABLE SQL
-    sqlScript.textContent = `CREATE TABLE linkedin_notes (
-  profile_url TEXT PRIMARY KEY,
-  note_content TEXT,
-  last_modified TIMESTAMP DEFAULT NOW()
-);`;
+    // Hide SQL and copy button - not needed
+    codeBlock.style.display = 'none';
 
-    // Two buttons: Use Existing | Drop & Recreate
-    buttonsDiv.innerHTML = `
-      <button id="btn-use-existing" class="primary">Use Existing Table</button>
-      <button id="btn-drop-recreate" class="secondary warning">Drop & Recreate Table (will delete data)</button>
-    `;
+    // Hide action buttons - no choices to make
+    buttonsDiv.innerHTML = '';
 
-    // Event listeners
-    document.getElementById('btn-use-existing').addEventListener('click', handleUseExisting);
-    document.getElementById('btn-drop-recreate').addEventListener('click', handleDropRecreate);
+    // Enable Finish button immediately
+    btnFinish.disabled = false;
   } else {
     // Table doesn't exist
     messageDiv.textContent = "I need you to create the table 'linkedin_notes', as the limited-privileges supabase key does not allow table creation statements";
     messageDiv.className = 'not-exists';
 
-    // Show CREATE TABLE SQL
+    // Show SQL code block
+    codeBlock.style.display = 'block';
     sqlScript.textContent = `CREATE TABLE linkedin_notes (
   profile_url TEXT PRIMARY KEY,
   note_content TEXT,
