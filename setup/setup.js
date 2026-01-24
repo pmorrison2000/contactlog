@@ -68,6 +68,11 @@ async function detectTable() {
 
     if (error) {
       console.error('Table detection error:', error);
+      // PGRST205: information_schema.columns not found in new Supabase databases
+      // Treat this as "table doesn't exist" rather than an error
+      if (error.code === 'PGRST205' || error.message?.includes('information_schema')) {
+        return { exists: false, error: null };
+      }
       return { exists: false, error: error.message };
     }
 
