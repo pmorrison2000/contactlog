@@ -169,7 +169,7 @@ function showTableOptions(tableExists) {
     document.getElementById('btn-drop-recreate').addEventListener('click', handleDropRecreate);
   } else {
     // Table doesn't exist
-    messageDiv.textContent = "I need to create the table 'linkedin_notes'";
+    messageDiv.textContent = "I need you to create the table 'linkedin_notes', as the limited-privileges supabase key does not allow table creation statements";
     messageDiv.className = 'not-exists';
 
     // Show CREATE TABLE SQL
@@ -179,9 +179,9 @@ function showTableOptions(tableExists) {
   last_modified TIMESTAMP DEFAULT NOW()
 );`;
 
-    // One button: Create Table
+    // One button: Show Instructions
     buttonsDiv.innerHTML = `
-      <button id="btn-create-table" class="primary">Create Table</button>
+      <button id="btn-create-table" class="primary">Show Me How</button>
     `;
 
     // Event listener
@@ -218,16 +218,11 @@ CREATE TABLE linkedin_notes (
   sqlScript.textContent = dropCreateSql;
 
   // Show confirmation
-  if (!confirm('⚠️ This will DELETE all existing notes. Are you sure?')) {
+  if (!confirm('⚠️ The SQL shown will DELETE all existing notes when you run it. Continue?')) {
     return;
   }
 
-  // Disable button during execution
-  const btnDropRecreate = document.getElementById('btn-drop-recreate');
-  btnDropRecreate.disabled = true;
-  btnDropRecreate.textContent = 'Creating...';
-
-  // Execute drop and recreate
+  // Check if manual creation is required (anon keys can't execute DDL)
   const result = await createTable(true);
 
   if (result.success) {
@@ -245,7 +240,7 @@ CREATE TABLE linkedin_notes (
     // Show manual instructions - this is expected with anon key
     manualDiv.classList.remove('hidden');
     const messageDiv = document.getElementById('table-status-message');
-    messageDiv.textContent = "Please run the SQL manually in Supabase";
+    messageDiv.textContent = "Copy the SQL above and run it in Supabase SQL Editor, then verify below";
     messageDiv.className = 'not-exists';
 
     // Replace create button with verify button
@@ -271,12 +266,7 @@ async function handleCreateTable() {
   const manualDiv = document.getElementById('manual-instructions');
   const buttonsDiv = document.getElementById('table-action-buttons');
 
-  // Disable button during execution
-  const btnCreate = document.getElementById('btn-create-table');
-  btnCreate.disabled = true;
-  btnCreate.textContent = 'Creating...';
-
-  // Execute create
+  // Check if manual creation is required (anon keys can't execute DDL)
   const result = await createTable(false);
 
   if (result.success) {
@@ -294,7 +284,7 @@ async function handleCreateTable() {
     // Show manual instructions - this is expected with anon key
     manualDiv.classList.remove('hidden');
     const messageDiv = document.getElementById('table-status-message');
-    messageDiv.textContent = "Please run the SQL manually in Supabase";
+    messageDiv.textContent = "Copy the SQL above and run it in Supabase SQL Editor, then verify below";
     messageDiv.className = 'not-exists';
 
     // Replace create button with verify button
