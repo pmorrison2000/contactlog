@@ -144,6 +144,30 @@ button.primary:hover {
   padding: 10px 16px;
   font-size: 13px;
   border-left: 4px solid #e53e3e;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.error-banner .error-message {
+  flex: 1;
+}
+
+.error-setup-btn {
+  padding: 6px 12px;
+  background: #742a2a;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.error-setup-btn:hover {
+  background: #521b1b;
 }
 
 /* Editor */
