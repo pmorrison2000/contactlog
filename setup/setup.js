@@ -58,36 +58,25 @@ async function detectTable() {
   }
 
   try {
-    // Query information_schema to check for required columns
+    // Try to select the required columns from linkedin_notes table
+    // This will succeed if table exists with correct columns, fail otherwise
     const { data, error } = await supabaseClient
-      .from('information_schema.columns')
-      .select('column_name')
-      .eq('table_schema', 'public')
-      .eq('table_name', 'linkedin_notes')
-      .in('column_name', ['profile_url', 'note_content', 'last_modified']);
+      .from('linkedin_notes')
+      .select('profile_url, note_content, last_modified')
+      .limit(0); // Don't return any rows, just validate structure
 
     if (error) {
       console.error('Table detection error:', error);
-      // PGRST205: information_schema.columns not found in new Supabase databases
-      // Treat this as "table doesn't exist" rather than an error
-      if (error.code === 'PGRST205' || error.message?.includes('information_schema')) {
-        return { exists: false, error: null };
-      }
-      return { exists: false, error: error.message };
+      // Table doesn't exist or columns are missing - either way, needs to be created
+      return { exists: false, error: null };
     }
 
-    // Check if all 3 required columns exist
-    const foundColumns = data.map(row => row.column_name);
-    const hasAllColumns = ['profile_url', 'note_content', 'last_modified']
-      .every(col => foundColumns.includes(col));
-
-    return {
-      exists: hasAllColumns,
-      error: null
-    };
+    // Success - table exists with all required columns
+    return { exists: true, error: null };
   } catch (e) {
     console.error('Table detection exception:', e);
-    return { exists: false, error: e.message };
+    // Any exception means table doesn't exist or has wrong structure
+    return { exists: false, error: null };
   }
 }
 
