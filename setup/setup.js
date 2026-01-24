@@ -29,6 +29,11 @@ function showStep(stepIndex) {
   });
   currentStep = stepIndex;
 
+  // Load existing credentials when entering Supabase step
+  if (stepIndex === 1) { // Step 2 (supabase) is index 1
+    loadExistingConfig();
+  }
+
   // Trigger table detection when entering database step
   if (stepIndex === 2) { // Step 3 (database) is index 2
     runTableDetection();
