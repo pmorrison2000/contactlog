@@ -344,20 +344,23 @@ async function testConnection() {
     btnTestConnection.disabled = true;
     showStatus(connectionStatus, 'info', 'Testing connection...');
 
+    console.log('[testConnection] Testing URL:', url);
+    console.log('[testConnection] Creating Supabase client...');
     supabaseClient = window.supabase.createClient(url, key);
 
-    // Test connection by making a simple request to the REST API
-    // We just need to verify credentials work, don't care about table existence yet
-    const response = await fetch(`${url}/rest/v1/`, {
-      headers: {
-        'apikey': key,
-        'Authorization': `Bearer ${key}`
-      }
-    });
+    // Test connection by trying to query any table (doesn't matter if it exists)
+    // The Supabase client handles CORS properly, unlike raw fetch
+    console.log('[testConnection] Testing connection via Supabase client...');
+    const { data, error } = await supabaseClient
+      .from('_test_connection')
+      .select('*')
+      .limit(0);
 
-    // Any response (even 404) means the connection works
-    // Only network errors or auth errors would fail here
-    if (response.status === 401 || response.status === 403) {
+    console.log('[testConnection] Response:', { data, error });
+
+    // Check if error is auth-related (bad credentials)
+    // Any other error (table not found, etc.) means connection works
+    if (error && (error.code === 'PGRST301' || error.message?.includes('JWT'))) {
       showStatus(connectionStatus, 'error', 'Invalid credentials - please check your URL and key');
       return false;
     }
