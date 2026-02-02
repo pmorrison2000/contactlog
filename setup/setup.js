@@ -157,7 +157,7 @@ function showTableOptions(tableExists) {
     btnFinish.disabled = false;
   } else {
     // Table doesn't exist
-    messageDiv.textContent = "I need you to create the table 'linkedin_notes', as the limited-privileges supabase key does not allow table creation statements";
+    messageDiv.textContent = "I need you to create the table 'linkedin_notes', the Supabase key requested by this extension is deliberately limited in scope and cannot create or drop tables";
     messageDiv.className = 'not-exists';
 
     // Show SQL code block
@@ -255,7 +255,7 @@ async function handleCreateTable() {
   const manualDiv = document.getElementById('manual-instructions');
   const buttonsDiv = document.getElementById('table-action-buttons');
 
-  // Check if manual creation is required (anon keys can't execute DDL)
+  // Check if manual creation is required (anon keys can't execute DDL, we expect this to fail but keeping the option for future changes)
   const result = await createTable(false);
 
   if (result.success) {
@@ -273,7 +273,7 @@ async function handleCreateTable() {
     // Show manual instructions - this is expected with anon key
     manualDiv.classList.remove('hidden');
     const messageDiv = document.getElementById('table-status-message');
-    messageDiv.textContent = "Copy the SQL above and run it in Supabase SQL Editor, then verify below";
+    messageDiv.textContent = "Copy the SQL and run it in Supabase SQL Editor, then verify below";
     messageDiv.className = 'not-exists';
 
     // Replace create button with verify button
