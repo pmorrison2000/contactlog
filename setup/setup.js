@@ -8,7 +8,6 @@ const btnStart = document.getElementById('btn-start');
 const btnTestConnection = document.getElementById('btn-test-connection');
 const btnNextDatabase = document.getElementById('btn-next-database');
 const btnBackSupabase = document.getElementById('btn-back-supabase');
-const btnVerifyDatabase = document.getElementById('btn-verify-database');
 const btnFinish = document.getElementById('btn-finish');
 const btnClose = document.getElementById('btn-close');
 const btnCopySql = document.getElementById('btn-copy-sql');
@@ -402,33 +401,6 @@ async function verifyDatabase() {
     return false;
   }
 
-  try {
-    btnVerifyDatabase.disabled = true;
-    showStatus(databaseStatus, 'info', 'Verifying database setup...');
-
-    const { error } = await supabaseClient
-      .from('linkedin_notes')
-      .select('profile_url')
-      .limit(1);
-
-    if (error) {
-      console.error('Database verification error:', error);
-      showStatus(databaseStatus, 'error', `Table not found. Please run the SQL script first. Error: ${error.message}`);
-      return false;
-    }
-
-    showStatus(databaseStatus, 'success', '✓ Database table verified! You\'re all set.');
-    return true;
-
-  } catch (e) {
-    console.error('Database verification exception:', e);
-    showStatus(databaseStatus, 'error', `Verification failed: ${e.message}`);
-    return false;
-  } finally {
-    btnVerifyDatabase.disabled = false;
-  }
-}
-
 // Copy SQL to clipboard
 async function copySql() {
   try {
@@ -447,10 +419,9 @@ btnStart.addEventListener('click', () => showStep(1));
 btnTestConnection.addEventListener('click', testConnection);
 btnNextDatabase.addEventListener('click', () => showStep(2));
 btnBackSupabase.addEventListener('click', () => showStep(1));
-btnVerifyDatabase.addEventListener('click', verifyDatabase);
 btnCopySql.addEventListener('click', copySql);
 
-btnFinish.addEventListener('click', () => showStep(3));
+btnFinish.addEventListener('click', () => window.close());
 btnClose.addEventListener('click', () => window.close());
 
 // Enable next button if URL and key are entered
