@@ -15,6 +15,7 @@ const mainInterface = document.getElementById('main-interface');
 
 const btnOpenSetup = document.getElementById('btn-open-setup');
 const btnErrorSetup = document.getElementById('btn-error-setup');
+const btnSettings = document.getElementById('btn-settings');
 const tabCurrent = document.getElementById('tab-current');
 const tabSearch = document.getElementById('tab-search');
 const panelCurrent = document.getElementById('panel-current');
@@ -225,6 +226,10 @@ btnOpenSetup.addEventListener('click', () => {
 });
 
 btnErrorSetup.addEventListener('click', () => {
+  browser.runtime.openOptionsPage();
+});
+
+btnSettings.addEventListener('click', () => {
   browser.runtime.openOptionsPage();
 });
 

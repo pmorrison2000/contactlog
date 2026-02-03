@@ -116,6 +116,17 @@ button.primary:hover {
   color: #718096;
 }
 
+.settings-icon {
+  cursor: pointer;
+  color: #718096;
+  transition: color 0.2s;
+  margin-left: 2px;
+}
+
+.settings-icon:hover {
+  color: #4a5568;
+}
+
 .status-indicator {
   width: 8px;
   height: 8px;
