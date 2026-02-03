@@ -1,11 +1,11 @@
-# LinkedIn Notes Extension - Design Document
+# ContactLog Extension - Design Document
 
 **Date:** 2026-01-21
 **Status:** Approved for Implementation
 
 ## Overview
 
-A Firefox extension that allows users to attach rich text notes to LinkedIn connections, with cloud sync across desktop and mobile devices using Supabase as the backend.
+A Firefox extension that allows users to attach rich text notes to LinkedIn™ connections, with cloud sync across desktop and mobile devices using Supabase as the backend.
 
 ## Target Users
 

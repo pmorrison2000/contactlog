@@ -1,5 +1,5 @@
 /**
- * Service for managing LinkedIn notes via Supabase
+ * Service for managing ContactLog notes via Supabase
  */
 export class SupabaseNotesService {
   constructor(config) {
@@ -23,7 +23,7 @@ export class SupabaseNotesService {
   async saveNote(profileUrl, content) {
     try {
       const { error } = await this.client
-        .from('linkedin_notes')
+        .from('contactlog')
         .upsert({
           profile_url: profileUrl,
           note_content: content,
@@ -50,7 +50,7 @@ export class SupabaseNotesService {
   async loadNote(profileUrl) {
     try {
       const { data, error } = await this.client
-        .from('linkedin_notes')
+        .from('contactlog')
         .select('note_content')
         .eq('profile_url', profileUrl)
         .single();
@@ -75,7 +75,7 @@ export class SupabaseNotesService {
   async searchNotes(query) {
     try {
       const { data, error } = await this.client
-        .from('linkedin_notes')
+        .from('contactlog')
         .select('profile_url, note_content, last_modified')
         .ilike('note_content', `%${query}%`)
         .order('last_modified', { ascending: false });

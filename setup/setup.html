@@ -2,18 +2,18 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>LinkedIn Notes - Setup</title>
+  <title>ContactLog - Setup</title>
   <link rel="stylesheet" href="setup.css">
 </head>
 <body>
   <div class="container">
     <!-- Step 1: Welcome -->
     <div id="step-welcome" class="step active">
-      <h1>Welcome to LinkedIn Notes</h1>
-      <p>This extension stores notes on your LinkedIn contacts in your own free private Supabase database.</p>
+      <h1>Welcome to ContactLog</h1>
+      <p>This extension stores notes on your LinkedIn™ contacts in your own free private Supabase database.</p>
       <ul>
-        <li>✓ Finally, a place to store private notes about your linkedin contacts - how you met them, things to follow up, whatever you like</li>
-        <li>✓ Stored totally outside of LinkedIn</li>
+        <li>✓ Finally, a place to store private notes about your contacts - how you met them, things to follow up, whatever you like</li>
+        <li>✓ Stored totally outside of LinkedIn - this extension is not affiliated with LinkedIn in any way</li>
         <li>✓ You own your data completely</li>
         <li>✓ Works across all your devices automatically</li>
         <li>✓ Free tier is very generous (500MB database)</li>
@@ -27,7 +27,7 @@
       <ol>
         <li>Go to <a href="https://supabase.com" target="_blank">supabase.com</a> and sign up (it's free)</li>
         <li>Click "New Project"</li>
-        <li>Give it a name (e.g., "linkedin-notes")</li>
+        <li>Give it a name (e.g., "notes")</li>
         <li>Go to the Project Overview page and scroll down to find the Project URL, copy and paste it below</li>
       </ol>
 
@@ -69,7 +69,7 @@
 
       <!-- SQL display (always visible) -->
       <div class="code-block">
-        <pre id="sql-script">CREATE TABLE linkedin_notes (
+        <pre id="sql-script">CREATE TABLE contactlog (
   profile_url TEXT PRIMARY KEY,
   note_content TEXT,
   last_modified TIMESTAMP DEFAULT NOW()
@@ -92,7 +92,7 @@
         <h3>Slightly More Detailed Steps</h3>
         <ol>
           <li>Go to your Supabase account at supabase.com</li>
-          <li>Click on the database you created earlier (possibly linkedin_notes)</li>
+          <li>Click on the database you created earlier (possibly called notes)</li>
           <li>Click "SQL Editor" in the left sidebar</li>
           <li>Click "New Query"</li>
           <li>Paste the SQL above</li>
@@ -110,9 +110,9 @@
     <!-- Step 4: Complete -->
     <div id="step-complete" class="step">
       <h1>🎉 Setup Complete!</h1>
-      <p>Your LinkedIn Notes extension is ready to use.</p>
+      <p>Your ContactLog extension is ready to use.</p>
       <ul>
-        <li>Navigate to any LinkedIn profile</li>
+        <li>Navigate to any LinkedIn profile page</li>
         <li>Click the extension icon</li>
         <li>Start taking notes!</li>
       </ul>

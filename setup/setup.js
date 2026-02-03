@@ -48,7 +48,7 @@ function hideStatus(element) {
   element.className = 'status';
 }
 
-// Detect if linkedin_notes table exists with required columns
+// Detect if contactlog table exists with required columns
 async function detectTable() {
   if (!supabaseClient) {
     const result = await browser.storage.local.get(['supabaseUrl', 'supabaseKey']);
@@ -62,10 +62,10 @@ async function detectTable() {
   }
 
   try {
-    // Try to select the required columns from linkedin_notes table
+    // Try to select the required columns from contactlog table
     // This will succeed if table exists with correct columns, fail otherwise
     const { data, error } = await supabaseClient
-      .from('linkedin_notes')
+      .from('contactlog')
       .select('profile_url, note_content, last_modified')
       .limit(0); // Don't return any rows, just validate structure
 
@@ -84,7 +84,7 @@ async function detectTable() {
   }
 }
 
-// Create or recreate the linkedin_notes table
+// Create or recreate the contactlog table
 async function createTable(dropFirst = false) {
   if (!supabaseClient) {
     return { success: false, error: 'Supabase client not initialized' };
@@ -93,15 +93,8 @@ async function createTable(dropFirst = false) {
   try {
     // Build SQL
     let sql = '';
-    if (dropFirst) {
-      sql = `DROP TABLE IF EXISTS linkedin_notes;
-CREATE TABLE linkedin_notes (
-  profile_url TEXT PRIMARY KEY,
-  note_content TEXT,
-  last_modified TIMESTAMP DEFAULT NOW()
-);`;
-    } else {
-      sql = `CREATE TABLE linkedin_notes (
+    if (dropFirst) sql = `DROP TABLE IF EXISTS contactlog; `;
+    sql += `CREATE TABLE contactlog (
   profile_url TEXT PRIMARY KEY,
   note_content TEXT,
   last_modified TIMESTAMP DEFAULT NOW()
@@ -143,7 +136,7 @@ function showTableOptions(tableExists) {
 
   if (tableExists) {
     // Table exists - no further action needed
-    messageDiv.textContent = "✓ Table 'linkedin_notes' found with required structure";
+    messageDiv.textContent = "✓ Table 'contactlog' found with required structure";
     messageDiv.className = 'exists';
 
     // Hide SQL and copy button - not needed
@@ -156,12 +149,12 @@ function showTableOptions(tableExists) {
     btnFinish.disabled = false;
   } else {
     // Table doesn't exist
-    messageDiv.textContent = "I need you to create the table 'linkedin_notes', the Supabase key requested by this extension is deliberately limited in scope and cannot create or drop tables";
+    messageDiv.textContent = "I need you to create the table 'contactlog', the Supabase key requested by this extension is deliberately limited in scope and cannot create or drop tables";
     messageDiv.className = 'not-exists';
 
     // Show SQL code block
     codeBlock.style.display = 'block';
-    sqlScript.textContent = `CREATE TABLE linkedin_notes (
+    sqlScript.textContent = `CREATE TABLE contactlog (
   profile_url TEXT PRIMARY KEY,
   note_content TEXT,
   last_modified TIMESTAMP DEFAULT NOW()
@@ -184,68 +177,8 @@ async function handleUseExisting() {
   btnFinish.disabled = false;
 
   const messageDiv = document.getElementById('table-status-message');
-  messageDiv.textContent = "✓ Using existing table 'linkedin_notes'";
+  messageDiv.textContent = "✓ Using existing table 'contactlog'";
   messageDiv.className = 'exists';
-}
-
-// Handler: Drop and recreate table
-async function handleDropRecreate() {
-  const sqlScript = document.getElementById('sql-script');
-  const errorDiv = document.getElementById('table-error');
-  const manualDiv = document.getElementById('manual-instructions');
-  const buttonsDiv = document.getElementById('table-action-buttons');
-
-  // Update SQL display to show DROP + CREATE
-  const dropCreateSql = `DROP TABLE IF EXISTS linkedin_notes;
-CREATE TABLE linkedin_notes (
-  profile_url TEXT PRIMARY KEY,
-  note_content TEXT,
-  last_modified TIMESTAMP DEFAULT NOW()
-);`;
-
-  sqlScript.textContent = dropCreateSql;
-
-  // Show confirmation
-  if (!confirm('⚠️ The SQL shown will DELETE all existing notes when you run it. Continue?')) {
-    return;
-  }
-
-  // Check if manual creation is required (anon keys can't execute DDL)
-  const result = await createTable(true);
-
-  if (result.success) {
-    // Success
-    const messageDiv = document.getElementById('table-status-message');
-    messageDiv.textContent = "✓ Table recreated successfully";
-    messageDiv.className = 'exists';
-
-    const btnFinish = document.getElementById('btn-finish');
-    btnFinish.disabled = false;
-
-    // Hide action buttons
-    buttonsDiv.style.display = 'none';
-  } else if (result.requiresManual) {
-    // Show manual instructions - this is expected with anon key
-    manualDiv.classList.remove('hidden');
-    const messageDiv = document.getElementById('table-status-message');
-    messageDiv.textContent = "Copy the SQL above and run it in Supabase SQL Editor, then verify below";
-    messageDiv.className = 'not-exists';
-
-    // Replace create button with verify button
-    buttonsDiv.innerHTML = `
-      <button id="btn-verify-table" class="secondary">I've run the SQL - Verify Table</button>
-    `;
-    document.getElementById('btn-verify-table').addEventListener('click', runTableDetection);
-  } else {
-    // Error - show all recovery options
-    errorDiv.querySelector('.error-message').textContent = `Error: ${result.error}`;
-    errorDiv.classList.add('show');
-    manualDiv.classList.remove('hidden');
-
-    // Re-enable button for retry
-    btnDropRecreate.disabled = false;
-    btnDropRecreate.textContent = 'Retry Drop & Recreate';
-  }
 }
 
 // Handler: Create table

@@ -1,4 +1,4 @@
-# Privacy Policy for LinkedIn Notes
+# Privacy Policy for ContactLog
 
 **Last Updated:** February 3, 2026
 
@@ -6,7 +6,8 @@
 
 This extension stores the following data locally in your browser:
 - Your Supabase connection credentials (URL and API key)
-- Your LinkedIn notes are stored in your own Supabase database
+
+Your notes are stored in your own Supabase database
 
 **No data is collected by the extension developer.**
 
@@ -49,9 +50,7 @@ This extension requests the following permissions:
 
 ## Contact
 
-For questions or concerns about this privacy policy, please contact:
-
-[Your contact email or GitHub issues page]
+For questions or concerns about this privacy policy, please [log an issue](https://github.com/pmorrison2000/contactlog/issues)
 
 ## Changes to This Policy
 

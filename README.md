@@ -1,6 +1,6 @@
-# LinkedIn Notes Extension
+# ContactLog Extension
 
-A Firefox extension that lets you take rich text notes on your LinkedIn connections, with automatic cross-device sync via Supabase.
+A Firefox extension that lets you take rich text notes on your LinkedIn™ connections, with automatic cross-device sync via Supabase.
 
 ## Features
 
@@ -9,6 +9,7 @@ A Firefox extension that lets you take rich text notes on your LinkedIn connecti
 - 🔍 Search across all your notes
 - 🔒 You own your data (stored in your own Supabase database)
 - 🆓 Free to use (Supabase free tier is very generous)
+- 🚫 Not affiliated with LinkedIn in any way
 
 ## Installation
 
@@ -24,7 +25,7 @@ A Firefox extension that lets you take rich text notes on your LinkedIn connecti
 
 ```bash
 git clone <repo-url>
-cd linoteskedin
+cd contactlog
 npm install
 npm run build
 ```

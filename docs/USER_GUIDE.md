@@ -1,4 +1,4 @@
-# LinkedIn Notes - User Guide
+# ContactLog - User Guide
 
 ## Getting Started
 
@@ -12,7 +12,7 @@ Download and install the extension from the Firefox Add-ons store or from a rele
 2. Click "Start your project"
 3. Sign up with GitHub, Google, or email
 4. Create a new project:
-   - Choose a name (e.g., "linkedin-notes")
+   - Choose a name (e.g., "contactlog")
    - Set a database password (save this!)
    - Choose a region close to you
    - Click "Create new project"
@@ -27,7 +27,7 @@ Download and install the extension from the Firefox Add-ons store or from a rele
 
 ### 4. Run the Setup Wizard
 
-1. Click the LinkedIn Notes extension icon
+1. Click the ContactLog extension icon
 2. Click "Get Started"
 3. Paste your Project URL and anon key
 4. Click "Test Connection"
@@ -37,14 +37,11 @@ Download and install the extension from the Firefox Add-ons store or from a rele
 
 1. The extension will automatically check if the table exists
 2. **If table doesn't exist:**
-   - Click "Create Table" button
    - The extension will show you the SQL to run
    - Copy the SQL and run it in Supabase SQL Editor (SQL Editor → New Query → Paste → Run)
    - Click "I've run the SQL - Verify Table" to confirm
 3. **If table exists:**
-   - Click "Use Existing Table" to proceed
-   - Or click "Drop & Recreate" if you want to start fresh (⚠️ deletes all data)
-4. Click "Finish Setup"
+   - Click "Finish Setup"
 
 Done! You're ready to take notes.
 
@@ -53,7 +50,7 @@ Done! You're ready to take notes.
 ### On a Profile
 
 1. Navigate to any LinkedIn profile (e.g., `linkedin.com/in/someone`)
-2. Click the LinkedIn Notes extension icon
+2. Click the ContactLog extension icon
 3. The popup shows the person's name and a rich text editor
 4. Start typing - notes auto-save every 2 seconds
 5. Use the toolbar for formatting:
@@ -72,7 +69,7 @@ Watch the sync indicator in the top-right:
 
 ## Searching Notes
 
-1. Click the extension icon (can be on any page)
+1. Click the extension icon (can be on any profile page)
 2. Click the "Search Notes" tab
 3. Type your search query
 4. Results appear as you type (debounced 500ms)
@@ -92,7 +89,7 @@ Watch the sync indicator in the top-right:
 
 **Fix:**
 1. Go to Supabase SQL Editor
-2. Run: `SELECT * FROM linkedin_notes LIMIT 1;`
+2. Run: `SELECT * FROM contactlog LIMIT 1;`
 3. If error, re-run the CREATE TABLE script from setup wizard
 
 ### Notes not syncing between devices
@@ -131,7 +128,7 @@ No. Each user has their own Supabase project. Your notes are private.
 
 All notes are permanently deleted. Export first if needed:
 1. Go to Supabase SQL Editor
-2. Run: `SELECT * FROM linkedin_notes;`
+2. Run: `SELECT * FROM contactlog;`
 3. Click "Download as CSV"
 
 ## Tips & Tricks
@@ -144,7 +141,7 @@ The extension works on Firefox for Android:
 3. Use the same Supabase credentials as desktop
 4. Notes sync automatically
 
-### Organizing Notes
+### Suggestions for Organizing Notes
 
 Since there's no tagging system, use consistent formatting:
 - Start notes with categories: `[Client]`, `[Prospect]`, `[Colleague]`
@@ -156,7 +153,7 @@ Since there's no tagging system, use consistent formatting:
 
 To export all notes:
 1. Go to Supabase SQL Editor
-2. Run: `SELECT * FROM linkedin_notes ORDER BY last_modified DESC;`
+2. Run: `SELECT * FROM contactlog ORDER BY last_modified DESC;`
 3. Download as CSV or JSON
 
 ### Performance
