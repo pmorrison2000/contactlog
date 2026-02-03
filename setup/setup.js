@@ -400,6 +400,7 @@ async function verifyDatabase() {
     showStatus(databaseStatus, 'error', 'Please complete previous step first');
     return false;
   }
+}
 
 // Copy SQL to clipboard
 async function copySql() {
