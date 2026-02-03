@@ -3,6 +3,12 @@
   "name": "LinkedIn Notes",
   "version": "1.0.0",
   "description": "Add rich text notes to your LinkedIn connections with cross-device sync",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "linkedin-notes@pmorrison.dev",
+      "strict_min_version": "109.0"
+    }
+  },
   "permissions": [
     "storage",
     "activeTab",
