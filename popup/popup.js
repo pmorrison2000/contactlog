@@ -14,6 +14,7 @@ const notProfile = document.getElementById('not-profile');
 const mainInterface = document.getElementById('main-interface');
 
 const btnOpenSetup = document.getElementById('btn-open-setup');
+const btnErrorSetup = document.getElementById('btn-error-setup');
 const tabCurrent = document.getElementById('tab-current');
 const tabSearch = document.getElementById('tab-search');
 const panelCurrent = document.getElementById('panel-current');
@@ -220,6 +221,10 @@ function hideError() {
 
 // Event listeners
 btnOpenSetup.addEventListener('click', () => {
+  browser.runtime.openOptionsPage();
+});
+
+btnErrorSetup.addEventListener('click', () => {
   browser.runtime.openOptionsPage();
 });
 

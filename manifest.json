@@ -6,10 +6,12 @@
   "permissions": [
     "storage",
     "activeTab",
-    "tabs"
+    "tabs",
+    "clipboardWrite"
   ],
   "host_permissions": [
-    "*://*.linkedin.com/*"
+    "*://*.linkedin.com/*",
+    "*://*.supabase.co/*"
   ],
   "action": {
     "default_popup": "popup/popup.html",

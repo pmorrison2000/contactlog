@@ -10,8 +10,10 @@
     <!-- Step 1: Welcome -->
     <div id="step-welcome" class="step active">
       <h1>Welcome to LinkedIn Notes</h1>
-      <p>This extension stores your LinkedIn notes in your own free Supabase database.</p>
+      <p>This extension stores notes on your LinkedIn contacts in your own free private Supabase database.</p>
       <ul>
+        <li>✓ Finally, a place to store private notes about your linkedin contacts - how you met them, things to follow up, whatever you like</li>
+        <li>✓ Stored totally outside of LinkedIn</li>
         <li>✓ You own your data completely</li>
         <li>✓ Works across all your devices automatically</li>
         <li>✓ Free tier is very generous (500MB database)</li>
@@ -56,8 +58,16 @@
     <!-- Step 3: Database Setup -->
     <div id="step-database" class="step">
       <h1>Setup Database Table</h1>
-      <p>Copy this SQL and run it in your Supabase SQL Editor:</p>
 
+      <!-- Loading state -->
+      <div id="table-detection-loading" class="status info show">
+        <span>Checking for existing table...</span>
+      </div>
+
+      <!-- Detection result message -->
+      <div id="table-status-message"></div>
+
+      <!-- SQL display (always visible) -->
       <div class="code-block">
         <pre id="sql-script">CREATE TABLE linkedin_notes (
   profile_url TEXT PRIMARY KEY,
@@ -67,20 +77,33 @@
         <button id="btn-copy-sql" class="copy-btn">Copy</button>
       </div>
 
-      <ol>
-        <li>Go to your Supabase project</li>
-        <li>Click "SQL Editor" in the left sidebar</li>
-        <li>Click "New Query"</li>
-        <li>Paste the SQL above</li>
-        <li>Click "Run"</li>
-      </ol>
+      <!-- Action buttons (dynamic) -->
+      <div id="table-action-buttons" class="button-group">
+        <!-- Buttons inserted dynamically by JavaScript -->
+      </div>
 
-      <div id="database-status" class="status"></div>
+      <!-- Error state -->
+      <div id="table-error" class="status error">
+        <span class="error-message"></span>
+      </div>
 
+      <!-- Manual instructions (shown on error) -->
+      <div id="manual-instructions" class="hidden">
+        <h3>Slightly More Detailed Steps</h3>
+        <ol>
+          <li>Go to your Supabase account at supabase.com</li>
+          <li>Click on the database you created earlier (possibly linkedin_notes)</li>
+          <li>Click "SQL Editor" in the left sidebar</li>
+          <li>Click "New Query"</li>
+          <li>Paste the SQL above</li>
+          <li>Click "Run" or press Ctrl+Enter</li>
+        </ol>
+      </div>
+
+      <!-- Navigation -->
       <div class="button-group">
         <button id="btn-back-supabase" class="secondary">Back</button>
-        <button id="btn-verify-database" class="secondary">Verify Setup</button>
-        <button id="btn-finish" class="primary">Finish Setup</button>
+        <button id="btn-finish" class="primary" disabled>Finish Setup</button>
       </div>
     </div>
 

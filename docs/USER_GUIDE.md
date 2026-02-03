@@ -35,14 +35,16 @@ Download and install the extension from the Firefox Add-ons store or from a rele
 
 ### 5. Create Database Table
 
-1. Copy the SQL script shown in the wizard
-2. Go to your Supabase project
-3. Click "SQL Editor" in the left sidebar
-4. Click "New Query"
-5. Paste the SQL script
-6. Click "Run" or press Ctrl+Enter
-7. Go back to the extension and click "Verify Setup"
-8. Click "Finish Setup"
+1. The extension will automatically check if the table exists
+2. **If table doesn't exist:**
+   - Click "Create Table" button
+   - The extension will show you the SQL to run
+   - Copy the SQL and run it in Supabase SQL Editor (SQL Editor → New Query → Paste → Run)
+   - Click "I've run the SQL - Verify Table" to confirm
+3. **If table exists:**
+   - Click "Use Existing Table" to proceed
+   - Or click "Drop & Recreate" if you want to start fresh (⚠️ deletes all data)
+4. Click "Finish Setup"
 
 Done! You're ready to take notes.
 
