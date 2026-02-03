@@ -99,7 +99,6 @@ async function createTable(dropFirst = false) {
   note_content TEXT,
   last_modified TIMESTAMP DEFAULT NOW()
 );`;
-    }
 
     // Get Supabase credentials from client
     const config = await browser.storage.local.get(['supabaseUrl', 'supabaseKey']);
